@@ -53,15 +53,15 @@ function Dashboard() {
 
         <Navbar />
 
-        <div className="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-8">
+        <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-4 mb-8">
 
           <div>
 
-            <h1 className="text-4xl font-bold dark:text-white">
+            <h1 className="text-3xl md:text-4xl font-bold dark:text-white">
               Healthcare Dashboard
             </h1>
 
-            <p className="text-gray-500 dark:text-gray-300 mt-2">
+            <p className="text-gray-500 dark:text-gray-300 mt-2 text-sm md:text-base">
               Monitor appointments, AI consultations and healthcare analytics.
             </p>
 
@@ -71,7 +71,7 @@ function Dashboard() {
 
             <button
               onClick={handleGenerateDemo}
-              className="bg-blue-500 hover:bg-blue-600 transition text-white px-6 py-3 rounded-xl"
+              className="bg-blue-500 hover:bg-blue-600 transition text-white px-4 md:px-6 py-3 rounded-xl w-full lg:w-auto"
             >
               Generate Demo Analytics
             </button>
@@ -82,25 +82,25 @@ function Dashboard() {
 
         {!appointmentsBooked ? (
 
-          <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-md p-16 text-center transition duration-300">
+          <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-md p-6 md:p-16 text-center transition duration-300">
 
             <img
               src="https://cdn-icons-png.flaticon.com/512/4076/4076549.png"
               alt="empty"
-              className="w-48 mx-auto mb-8"
+              className="w-32 md:w-48 mx-auto mb-8"
             />
 
-            <h2 className="text-3xl font-bold dark:text-white mb-4">
+            <h2 className="text-2xl md:text-3xl font-bold dark:text-white mb-4">
               No Analytics Available Yet
             </h2>
 
-            <p className="text-gray-500 dark:text-gray-300 max-w-xl mx-auto mb-8">
+            <p className="text-gray-500 dark:text-gray-300 max-w-xl mx-auto mb-8 text-sm md:text-base">
               Your healthcare analytics and KPI insights will appear after appointments and AI consultations are generated.
             </p>
 
             <button
               onClick={handleGenerateDemo}
-              className="bg-green-500 hover:bg-green-600 transition text-white px-8 py-4 rounded-xl"
+              className="bg-green-500 hover:bg-green-600 transition text-white px-6 md:px-8 py-4 rounded-xl w-full md:w-auto"
             >
               Generate Sample Healthcare Data
             </button>
@@ -111,15 +111,15 @@ function Dashboard() {
 
           <>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
 
               <div className="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-md">
 
-                <h2 className="text-xl font-semibold dark:text-white">
+                <h2 className="text-lg md:text-xl font-semibold dark:text-white">
                   Total Patients
                 </h2>
 
-                <p className="text-4xl font-bold text-blue-500 mt-4">
+                <p className="text-3xl md:text-4xl font-bold text-blue-500 mt-4">
                   12
                 </p>
 
@@ -131,11 +131,11 @@ function Dashboard() {
 
               <div className="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-md">
 
-                <h2 className="text-xl font-semibold dark:text-white">
+                <h2 className="text-lg md:text-xl font-semibold dark:text-white">
                   Appointments
                 </h2>
 
-                <p className="text-4xl font-bold text-green-500 mt-4">
+                <p className="text-3xl md:text-4xl font-bold text-green-500 mt-4">
                   8
                 </p>
 
@@ -147,11 +147,11 @@ function Dashboard() {
 
               <div className="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-md">
 
-                <h2 className="text-xl font-semibold dark:text-white">
+                <h2 className="text-lg md:text-xl font-semibold dark:text-white">
                   AI Consultations
                 </h2>
 
-                <p className="text-4xl font-bold text-purple-500 mt-4">
+                <p className="text-3xl md:text-4xl font-bold text-purple-500 mt-4">
                   15
                 </p>
 
@@ -163,11 +163,11 @@ function Dashboard() {
 
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10">
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 mt-10">
 
               <div className="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-md">
 
-                <h2 className="text-2xl font-bold mb-6 dark:text-white">
+                <h2 className="text-xl md:text-2xl font-bold mb-6 dark:text-white">
                   Healthcare KPI
                 </h2>
 
@@ -175,7 +175,7 @@ function Dashboard() {
 
                   <div>
 
-                    <div className="flex justify-between mb-2 dark:text-white">
+                    <div className="flex justify-between mb-2 dark:text-white text-sm md:text-base">
                       <span>Appointment Completion</span>
                       <span>85%</span>
                     </div>
@@ -188,7 +188,7 @@ function Dashboard() {
 
                   <div>
 
-                    <div className="flex justify-between mb-2 dark:text-white">
+                    <div className="flex justify-between mb-2 dark:text-white text-sm md:text-base">
                       <span>AI Consultation Accuracy</span>
                       <span>92%</span>
                     </div>
@@ -201,7 +201,7 @@ function Dashboard() {
 
                   <div>
 
-                    <div className="flex justify-between mb-2 dark:text-white">
+                    <div className="flex justify-between mb-2 dark:text-white text-sm md:text-base">
                       <span>Doctor Availability</span>
                       <span>74%</span>
                     </div>
@@ -218,11 +218,11 @@ function Dashboard() {
 
               <div className="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-md">
 
-                <h2 className="text-2xl font-bold mb-6 dark:text-white">
+                <h2 className="text-xl md:text-2xl font-bold mb-6 dark:text-white">
                   Recent Activities
                 </h2>
 
-                <div className="space-y-5 dark:text-white">
+                <div className="space-y-5 dark:text-white text-sm md:text-base">
 
                   <div className="flex items-center gap-4">
                     <div className="w-3 h-3 bg-green-500 rounded-full"></div>
@@ -245,13 +245,13 @@ function Dashboard() {
 
             </div>
 
-            <div className="bg-white dark:bg-slate-800 rounded-xl shadow-md p-6 mt-10">
+            <div className="bg-white dark:bg-slate-800 rounded-xl shadow-md p-4 md:p-6 mt-10">
 
-              <h2 className="text-2xl font-bold mb-6 dark:text-white">
+              <h2 className="text-xl md:text-2xl font-bold mb-6 dark:text-white">
                 Patient Growth Analytics
               </h2>
 
-              <div className="h-[350px]">
+              <div className="h-[250px] md:h-[350px]">
 
                 <ResponsiveContainer width="100%" height="100%">
 
