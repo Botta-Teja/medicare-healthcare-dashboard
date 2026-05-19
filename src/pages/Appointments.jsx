@@ -1,5 +1,6 @@
 import { useState } from "react";
 import MainLayout from "../layouts/MainLayout";
+import { motion } from "framer-motion";
 
 function Appointments() {
 
@@ -8,8 +9,8 @@ function Appointments() {
   const addAppointment = () => {
 
     const newAppointment = {
-      patient: "Rahul Kumar",
-      doctor: "Dr. Sarah",
+      patient: "Harshith",
+      doctor: "Dr. Likith",
       date: "20 May 2026",
       status: "Confirmed"
     };
@@ -18,106 +19,143 @@ function Appointments() {
   };
 
   return (
+
     <MainLayout>
 
-      <div className="flex justify-between items-center mb-8">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
 
-        <h1 className="text-4xl font-bold">
-          Appointments
-        </h1>
+        {/* Header */}
 
-        <button
-          onClick={addAppointment}
-          className="bg-blue-500 text-white px-6 py-3 rounded-xl hover:bg-blue-600 transition"
-        >
-          + Book Appointment
-        </button>
- 
-      </div>
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
 
-      {appointments.length === 0 ? (
-
-        <div className="bg-white rounded-xl shadow-md p-16 text-center">
-
-          <img
-            src="https://cdn-icons-png.flaticon.com/512/4076/4076549.png"
-            alt="empty"
-            className="w-40 mx-auto mb-6"
-          />
-
-          <h2 className="text-3xl font-bold mb-4">
-            No Appointments Yet
-          </h2>
-
-          <p className="text-gray-500 mb-6">
-            Start by booking your first patient appointment.
-          </p>
+          <h1 className="text-3xl md:text-5xl font-bold dark:text-white">
+            Appointments
+          </h1>
 
           <button
             onClick={addAppointment}
-            className="bg-green-500 text-white px-6 py-3 rounded-xl hover:bg-green-600 transition"
+            className="bg-blue-500 hover:bg-blue-600 transition text-white px-4 md:px-6 py-3 rounded-xl w-full md:w-auto"
           >
-            Book Now
+            + Book Appointment
           </button>
 
         </div>
 
-      ) : (
+        {/* Empty State */}
 
-        <div className="bg-white rounded-xl shadow-md p-6">
+        {appointments.length === 0 ? (
 
-          <table className="w-full">
+          <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-md p-6 md:p-16 text-center transition duration-300">
 
-            <thead>
-              <tr className="border-b text-left">
+            <img
+              src="https://cdn-icons-png.flaticon.com/512/4076/4076549.png"
+              alt="empty"
+              className="w-32 md:w-40 mx-auto mb-6"
+            />
 
-                <th className="py-4">Patient</th>
-                <th className="py-4">Doctor</th>
-                <th className="py-4">Date</th>
-                <th className="py-4">Status</th>
+            <h2 className="text-2xl md:text-3xl font-bold mb-4 dark:text-white">
+              No Appointments Yet
+            </h2>
 
-              </tr>
-            </thead>
+            <p className="text-gray-500 dark:text-gray-300 mb-6 text-sm md:text-base">
+              Start by booking your first patient appointment.
+            </p>
 
-            <tbody>
+            <button
+              onClick={addAppointment}
+              className="bg-green-500 hover:bg-green-600 transition text-white px-6 py-3 rounded-xl w-full md:w-auto"
+            >
+              Book Now
+            </button>
 
-              {appointments.map((appointment, index) => (
+          </div>
 
-                <tr key={index} className="border-b">
+        ) : (
 
-                  <td className="py-4">
-                    {appointment.patient}
-                  </td>
+          <div className="space-y-6">
 
-                  <td className="py-4">
-                    {appointment.doctor}
-                  </td>
+            {appointments.map((appointment, index) => (
 
-                  <td className="py-4">
-                    {appointment.date}
-                  </td>
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.3 }}
+                className="bg-white dark:bg-slate-800 rounded-2xl shadow-md p-4 md:p-6 transition duration-300 overflow-hidden"
+              >
 
-                  <td className="py-4">
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
 
-                    <span className="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm">
+                  {/* Left Side */}
+
+                  <div className="space-y-3">
+
+                    <div>
+
+                      <h2 className="text-xl md:text-2xl font-bold dark:text-white break-words">
+                        {appointment.patient}
+                      </h2>
+
+                      <p className="text-gray-500 dark:text-gray-300 text-sm md:text-base">
+                        Patient Name
+                      </p>
+
+                    </div>
+
+                    <div>
+
+                      <h3 className="text-lg font-semibold text-blue-500">
+                        {appointment.doctor}
+                      </h3>
+
+                      <p className="text-gray-500 dark:text-gray-300 text-sm">
+                        Assigned Doctor
+                      </p>
+
+                    </div>
+
+                    <div>
+
+                      <p className="text-gray-700 dark:text-gray-200 font-medium">
+                        📅 {appointment.date}
+                      </p>
+
+                    </div>
+
+                  </div>
+
+                  {/* Right Side */}
+
+                  <div className="flex flex-col items-start md:items-end gap-4">
+
+                    <span className="bg-green-100 text-green-600 px-4 py-2 rounded-full text-sm font-semibold">
                       {appointment.status}
                     </span>
 
-                  </td>
+                    <button className="bg-blue-500 hover:bg-blue-600 transition text-white px-5 py-2 rounded-xl w-full md:w-auto">
+                      View Details
+                    </button>
 
-                </tr>
+                  </div>
 
-              ))}
+                </div>
 
-            </tbody>
+              </motion.div>
 
-          </table>
+            ))}
 
-        </div>
+          </div>
 
-      )}
+        )}
+
+      </motion.div>
 
     </MainLayout>
+
   );
 }
 
